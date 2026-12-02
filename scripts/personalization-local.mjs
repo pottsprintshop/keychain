@@ -17,7 +17,7 @@ try{
  }
  const chunks=[];let size=0;
  if(!process.argv.includes('--catalog'))for await(const chunk of process.stdin){size+=chunk.length;if(size>16384)throw Error('budget');chunks.push(chunk);}
- const result=spawnSync(process.execPath,[fileURLToPath(new URL('./personalization-provider.mjs',import.meta.url)),...process.argv.slice(2)],{
+ const result=spawnSync(process.execPath,[fileURLToPath(new URL('./personalization-wrap.mjs',import.meta.url)),...process.argv.slice(2)],{
   input:Buffer.concat(chunks),encoding:'utf8',timeout:15000,maxBuffer:8*1024*1024,
   env:{...process.env,KEYCHAIN_PERSONALIZATION_FONTS_DIR:staging},
  });

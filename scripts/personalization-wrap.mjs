@@ -32,7 +32,7 @@ export function wrapCandidates(font,request){
   if(end<chars.length&&chars[end]!=='\n')boundaries.push([i,end]);
  }
  // Exhaustive partitions, bounded to 256 layouts; refuse instead of returning a heuristic result.
- if(boundaries.length>8){if(practical)return candidates;fail('wrap_budget');}
+ if(boundaries.length>8){if(practical){candidates[0].budget=true;return candidates;}fail('wrap_budget');}
  for(let mask=1;mask<2**boundaries.length;mask++){
   const breaks=boundaries.filter((_,i)=>mask&(1<<i));let text='',start=0;
   for(const [a,b] of breaks){text+=chars.slice(start,a).join('')+'\n';start=b;}
@@ -74,7 +74,7 @@ try{
     const layout={policy,original_text_sha256:sha(r.text),normalized_text:normalizePersonalizationText(r.text),soft_breaks:candidate.breaks,text:candidate.text,font_size_mm:result.font_size_mm,bounds:result.bounds};
     layout.sha256=sha(JSON.stringify([layout.policy,layout.original_text_sha256,layout.normalized_text,layout.soft_breaks,layout.text]));result.layout=layout;break;
    }
-   if(!result)fail(last);
+   if(!result)fail(candidates.some(c=>c.budget)?'wrap_budget':last);
    result.engine_sha256=engine;const {outline_sha256,...content}=result;result.outline_sha256=sha(JSON.stringify(content));
    process.stdout.write(JSON.stringify({ok:true,result}));
   }

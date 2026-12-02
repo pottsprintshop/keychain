@@ -32,6 +32,7 @@ test('short and unbreakable text, fixed size, whitespace and explicit lines',()=
  const fixed=call(local,{...request(),fit:'fixed',font_size_mm:5});assert.equal(fixed.ok,true);assert.equal(fixed.result.font_size_mm,5);
  assert.equal(call(local,{...request(),fit:'fixed',font_size_mm:100}).error,'overflow');
  assert.equal(call(local,request('bungee','one two three four five six seven eight nine ten')).error,'wrap_budget');
+ assert.equal(call(local,{...request('bungee','one two three four five six seven eight nine ten'),font_size_mm:1,minimum_stroke_mm:2}).error,'wrap_budget');
  assert.equal(call(local,request('bungee','')).error,'empty_text');
  assert.equal(call(local,{...request(),minimum_stroke_mm:2}).ok,false);
 });
